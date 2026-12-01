@@ -649,9 +649,8 @@
           </div></div>
 
         <label class="f">What's your "why"? What are you building this for?
-          <textarea name="why" placeholder="Be specific. Generic answers get generic results." required></textarea>
+          <textarea name="why" placeholder="Tell us in your own words." required></textarea>
         </label>
-        <div class="count"><span id="whyCount">0</span> / 60 characters minimum</div>
 
         <label class="f">When can you start?
           <select name="start" required><option value="">Select…</option><option value="3">Immediately</option><option value="2">Within 30 days</option><option value="1">1–3 months</option><option value="0">Just exploring</option></select>
@@ -730,19 +729,17 @@
   // to contact@russolegacygroup.com through FormSubmit (formsubmit.co), flagged high priority.
   (function () {
     var f = document.getElementById("appForm"), app = document.getElementById("app"), bar = document.getElementById("bar");
-    var why = f.elements.why, count = document.getElementById("whyCount");
     var fields = ["first","last","phone","email","loc","license","hours","reject","drive","invest","why","start"];
-    function filled(n) { var el = f.elements[n]; if (n === "why") return el.value.trim().length >= 60;
+    function filled(n) { var el = f.elements[n];
       return el instanceof RadioNodeList ? !!el.value : !!el.value.trim(); }
     function progress() { bar.style.width = (fields.filter(filled).length / fields.length * 100) + "%"; }
     f.addEventListener("input", progress); f.addEventListener("change", progress);
-    why.addEventListener("input", function () { count.textContent = why.value.trim().length; });
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var missing = fields.filter(function (n) { return !filled(n); });
       if (missing.length) {
         var el = f.elements[missing[0]]; (el instanceof RadioNodeList ? el[0] : el).focus();
-        f.querySelector("button").textContent = missing[0] === "why" ? "Give Us A Real Answer On Your Why" : "Answer Every Question";
+        f.querySelector("button").textContent = "Answer Every Question";
         setTimeout(function () { f.querySelector("button").textContent = "Submit My Application"; }, 2400);
         return;
       }
